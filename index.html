@@ -61,7 +61,7 @@ iframe{width:100%;height:80px;border:0;border-radius:12px;margin-top:4px}
 const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q),add=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
 $$(".them").forEach(e=>e.textContent=THEIR);$$(".me").forEach(e=>e.textContent=YOURS);$("#hint").textContent=PIN_HINT;
 let cur="start",got=0,pin="",ph=0;
-function show(s){cur=s;$$("[data-s]").forEach(e=>e.hidden=e.dataset.s!=s);if(s=="music"&&!$("iframe"))tracks.forEach(t=>{add("p",$("#list"),t.label);const f=add("iframe",$("#list"));f.title=t.label;f.allow="autoplay; encrypted-media";f.src="https://open.spotify.com/embed/track/"+t.id})}
+function show(s){cur=s;$$("[data-s]").forEach(e=>e.hidden=e.dataset.s!=s);if(s=="music"&&!$("#list iframe"))tracks.forEach(t=>{add("p",$("#list"),t.label);const f=add("iframe",$("#list"));f.title=t.label;f.allow="autoplay; encrypted-media";f.src="https://open.spotify.com/embed/track/"+t.id})}
 $$("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
 $("#card").onclick=e=>{e.currentTarget.classList.add("in");setTimeout(()=>show("pin"),1100)};
 "123456789⌫0".split("").forEach(k=>{const b=add("button",$("#pad"),k);if(k=="0")b.style.gridColumn=2;b.onclick=()=>{if(pin.length>=4)return;pin=k=="⌫"?pin.slice(0,-1):pin+k;$("#dots").textContent="•".repeat(pin.length);if(pin.length==4)setTimeout(()=>{if(pin==PIN)show("menu");else{$("#hint").textContent="Wrong PIN. "+PIN_HINT}pin="";$("#dots").textContent=""},400)}});
