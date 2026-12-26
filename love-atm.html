@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATM of Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+</head><body>
+<script>
+/* ===== EDIT DI SINI AJA =====
+   Ubah tulisan DI DALAM tanda kutip. Jangan hapus kutip atau komanya. */
+const THEIR = "(nama doi)";
+const YOURS = "@gaanggers";
+const PIN = "1402";                       // 4 angka, mis. tanggal jadian
+const PIN_HINT = "Password: 1402";
+const PHOTOS = [                          // [nama file, caption]
+  ["photo1.jpg", "my favorite face"],
+  ["photo2.jpg", "that one day"],
+  ["photo3.jpg", "us, being us"],
+];
+const tracks = [
+  { id:'2VMhO32IsyhshnUoKhjCBE', label:'you!' },
+  { id:'557XVqKgnYAxvvyczr2zDg', label:'THANK YOU 4 LOVIN’ ME' },
+  { id:'2AeYWbrBhPso6Z0vjQQc8b', label:'A Piece of You' }
+];
+const LETTER = [                          // satu baris = satu paragraf
+  "Happy monthsary, love.",
+  "Another month of you, and I still get excited when your name pops up on my phone.",
+  "Thank you for being patient with me, for laughing at my dumb jokes, and for staying.",
+  "I’m not perfect at this, but I’d choose you again. Every single month.",
+];
+/* ===== SAMPAI SINI ===== */
+</script>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:linear-gradient(#2a1030,#6b2150);font:500 15px/1.5 Quicksand,sans-serif;text-align:center;color:#3a1830}
+main{max-width:390px;margin:auto;padding:14px 12px 90px}
+#atm{background:linear-gradient(#f5a6c0,#d76b92);border-radius:28px 28px 12px 12px;padding:14px;box-shadow:inset 0 3px #ffd5e3,0 20px 40px #0008}
+h1{font:400 24px "Young Serif",serif;color:#fff;margin:0 0 10px}h2{font:400 19px "Young Serif",serif;margin:0 0 8px;color:#8b1e54}p{margin:6px 0}
+#screen{background:#fff0f5;border:8px solid #3a1830;border-radius:14px;min-height:340px;padding:14px;display:flex;flex-direction:column;justify-content:center}
+button{font:700 14px Quicksand,sans-serif;border:0;border-radius:8px;padding:9px 14px;margin:4px;background:#8b1e54;color:#fff;box-shadow:0 3px 0 #4f0d30;cursor:pointer}
+button:disabled{opacity:.45}
+.slot{height:12px;width:65%;margin:14px auto 6px;background:#1d0b18;border-radius:8px;box-shadow:0 2px #ffd5e3}
+#card{display:block;width:210px;height:124px;margin:10px auto;border-radius:14px;text-align:left;padding:14px;background:linear-gradient(135deg,#8b1e54,#e9739e);transition:transform 1s,opacity 1s}
+#card.in{transform:translateY(110px) scale(.7,.1);opacity:0}
+#dots{font-size:30px;letter-spacing:10px;min-height:45px}
+#pad{display:grid;grid-template-columns:repeat(3,60px);justify-content:center}
+#menu button{display:block;width:100%;margin:8px 0;padding:13px}
+figure{margin:0;background:#fff;padding:8px;box-shadow:0 4px 10px #0003}figure img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#f3c6d6}
+iframe{width:100%;height:80px;border:0;border-radius:12px;margin-top:4px}
+#knob{--r:0deg;--c:#d76b92;width:140px;height:140px;margin:8px auto;border-radius:50%;position:relative;display:grid;place-items:center;background:repeating-conic-gradient(#3a1830 0 3deg,#f5a6c0 3deg 6deg);border:8px solid var(--c)}#knob i{position:absolute;inset:14px;border-radius:50%;background:#8b1e54;transform:rotate(var(--r))}#knob i::after{content:"";position:absolute;top:6px;left:calc(50% - 4px);width:8px;height:20px;border-radius:4px;background:#fff}#knob b{position:relative;color:#fff;font-size:26px}
+#receipt{background:#fff;margin:0 26px;padding:18px 16px 26px;text-align:left;animation:print 3s steps(30);clip-path:polygon(0 0,100% 0,100% 98%,95% 100%,90% 98%,85% 100%,80% 98%,75% 100%,70% 98%,65% 100%,60% 98%,55% 100%,50% 98%,45% 100%,40% 98%,35% 100%,30% 98%,25% 100%,20% 98%,15% 100%,10% 98%,5% 100%,0 98%)}
+#receipt hr{border:0;border-top:2px dashed #8b1e54}
+@keyframes print{from{max-height:0;overflow:hidden}to{max-height:900px;overflow:hidden}}
+</style>
+<main><div id="atm"><h1>ATM of Us</h1><div id="screen">
+<div data-s="start"><h2>Welcome, <span class="them"></span></h2><p>Tap your love card to insert it.</p><button id="card">♥ LOVE CARD<br><br><span class="them"></span><br>member since day one</button></div>
+<div data-s="pin" hidden><h2>Enter your PIN</h2><p id="hint"></p><div id="dots"></div><div id="pad"></div></div>
+<div data-s="menu" hidden id="menu"><h2>Select a transaction</h2><button data-go="photos">Check balance: our memories</button><button data-go="music">Transfer: our playlist</button><button data-go="game">Withdraw love</button><button id="print" disabled>Print receipt (withdraw first)</button></div>
+<div data-s="photos" hidden><h2>Your balance: priceless</h2><figure><img id="img" alt=""><figcaption id="cap"></figcaption></figure><button id="nextph">Next memory</button><button data-go="menu">Menu</button></div>
+<div data-s="music" hidden><h2>Songs that sound like you</h2><div id="list"></div><button data-go="menu">Menu</button></div>
+<div data-s="game" hidden><h2>Crack the love vault</h2><p>Lock <b id="lk">1</b> of 3. Turn until the light turns green, then unlock.</p><div id="knob" aria-hidden="true"><i></i><b id="num">0</b></div><input id="turn" type="range" min="0" max="99" value="0" aria-label="turn the dial" style="width:100%;accent-color:#8b1e54"><p id="heat" aria-live="polite">Cold.</p><button id="unlock">Unlock</button><button data-go="menu">Menu</button></div>
+</div><div class="slot"></div></div>
+<div id="receipt" hidden><h2>Official receipt</h2><p id="date"></p><p>Love withdrawn: unlimited<br>Remaining balance: still unlimited</p><hr><div id="letter"></div><p>Love, <span class="me"></span></p><hr><p>No refunds. No returns.</p></div></main>
+<script>
+const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q),add=(t,p,x)=>{const e=document.createElement(t);if(x)e.textContent=x;p.append(e);return e};
+$$(".them").forEach(e=>e.textContent=THEIR);$$(".me").forEach(e=>e.textContent=YOURS);$("#hint").textContent=PIN_HINT;
+let cur="start",got=0,pin="",ph=0;
+function show(s){cur=s;$$("[data-s]").forEach(e=>e.hidden=e.dataset.s!=s);if(s=="music"&&!$("iframe"))tracks.forEach(t=>{add("p",$("#list"),t.label);const f=add("iframe",$("#list"));f.title=t.label;f.allow="autoplay; encrypted-media";f.src="https://open.spotify.com/embed/track/"+t.id})}
+$$("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+$("#card").onclick=e=>{e.currentTarget.classList.add("in");setTimeout(()=>show("pin"),1100)};
+"123456789⌫0".split("").forEach(k=>{const b=add("button",$("#pad"),k);if(k=="0")b.style.gridColumn=2;b.onclick=()=>{if(pin.length>=4)return;pin=k=="⌫"?pin.slice(0,-1):pin+k;$("#dots").textContent="•".repeat(pin.length);if(pin.length==4)setTimeout(()=>{if(pin==PIN)show("menu");else{$("#hint").textContent="Wrong PIN. "+PIN_HINT}pin="";$("#dots").textContent=""},400)}});
+const photo=()=>{$("#img").src=PHOTOS[ph][0];$("#img").alt=$("#cap").textContent=PHOTOS[ph][1]};photo();$("#nextph").onclick=()=>{ph=(ph+1)%PHOTOS.length;photo()};
+const turn=$("#turn"),rnd=()=>10+Math.floor(Math.random()*85);let target=rnd();
+turn.oninput=()=>{const v=+turn.value,d=Math.abs(v-target);$("#num").textContent=v;$("#knob").style.setProperty("--r",v*3.6+"deg");$("#heat").textContent=d<=3?"Click! Right there.":d<12?"So close…":d<28?"Getting warmer.":"Cold.";$("#knob").style.setProperty("--c",d<=3?"#3fbf6f":d<12?"#ffb347":"#d76b92")};
+$("#unlock").onclick=()=>{if(got>=3)return;if(Math.abs(turn.value-target)>3){$("#heat").textContent="Not yet. Keep turning.";return}
+$("#heat").textContent=["Lock 1 open: your laugh.","Lock 2 open: your patience.","Vault open: it was you all along."][got++];
+if(got<3){target=rnd();$("#lk").textContent=got+1}else{$("#unlock").hidden=turn.disabled=true;$("#print").disabled=false;$("#print").textContent="Print receipt";const b=add("button",$("[data-s=game]"),"Take your cash and print the receipt");b.onclick=()=>{show("menu");$("#print").click()}}};
+LETTER.forEach(t=>add("p",$("#letter"),t));$("#date").textContent=new Date().toLocaleDateString("en-GB",{dateStyle:"long"});
+$("#print").onclick=()=>{$("#receipt").hidden=false;$("#receipt").scrollIntoView({behavior:"smooth"})};
+</script></body></html>
